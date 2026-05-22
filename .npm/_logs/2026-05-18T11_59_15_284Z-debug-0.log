@@ -1,0 +1,17 @@
+0 verbose cli /usr/local/bin/node /usr/local/bin/npm
+1 info using npm@10.9.8
+2 info using node@v22.22.3
+3 silly config load:file:/usr/local/lib/node_modules/npm/npmrc
+4 silly config load:file:/Users/mac/Documents/WIP/Developer/webProjects/She-pioneers/frontend/.npmrc
+5 silly config load:file:/usr/local/etc/npmrc
+6 verbose title npm run start --port 4200
+7 verbose argv "run" "start" "--" "--port" "4200"
+8 verbose logfile logs-max:10 dir:/Users/mac/Documents/WIP/Developer/webProjects/She-pioneers/frontend/.npm/_logs/2026-05-18T11_59_15_284Z-
+9 verbose logfile /Users/mac/Documents/WIP/Developer/webProjects/She-pioneers/frontend/.npm/_logs/2026-05-18T11_59_15_284Z-debug-0.log
+10 silly logfile done cleaning log files
+11 verbose cwd /Users/mac/Documents/WIP/Developer/webProjects/She-pioneers/frontend
+12 verbose os Darwin 21.6.0
+13 verbose node v22.22.3
+14 verbose npm  v10.9.8
+15 verbose exit 127
+16 verbose code 127

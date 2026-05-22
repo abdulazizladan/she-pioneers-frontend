@@ -1,0 +1,92 @@
+/* Custom header transition adjustments */
+header {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Scrolled state shadow and transparency shifts */
+header.bg-brand-purple {
+  background-color: rgba(46, 28, 79, 0.95) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Mobile dropdown transitions */
+div.overflow-hidden {
+  transition: max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+}
+
+/* Custom Gallery interactive states */
+.group:hover img,
+.group:hover svg {
+  transform: scale(1.08);
+}
+
+.group svg {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Custom stats card subtle adjustments */
+#impact .glass-panel {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#impact .glass-panel:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 10px 10px -5px rgba(0, 0, 0, 0.1);
+}
+
+/* Subtle scrollbars for premium look on Webkit browsers */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F8F9FA;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #E2E8F0;
+  border-radius: 9999px;
+  border: 2px solid #F8F9FA;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #CBD5E1;
+}
+
+/* Focus styles for forms */
+input:focus, textarea:focus {
+  box-shadow: 0 0 0 4px rgba(222, 79, 79, 0.15);
+}
+
+/* ── Hero background slideshow ───────────────────────────────────────────── */
+@keyframes heroSlide {
+  0%          { opacity: 0; }
+  5%          { opacity: 1; }
+  20%         { opacity: 1; }
+  25%         { opacity: 0; }
+  100%        { opacity: 0; }
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: blur(4px);
+  transform: scale(1.08);
+  opacity: 0;
+  animation: heroSlide 20s ease-in-out infinite;
+}
+
+.hero-slide:nth-child(1) { animation-delay: 0s;   background-image: url('/images/community.jpg');   }
+.hero-slide:nth-child(2) { animation-delay: 5s;   background-image: url('/images/mentorship.jpg');  }
+.hero-slide:nth-child(3) { animation-delay: 10s;  background-image: url('/images/scholarship.jpg'); }
+.hero-slide:nth-child(4) { animation-delay: 15s;  background-image: url('/images/skills.jpg');      }

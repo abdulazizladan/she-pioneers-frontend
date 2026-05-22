@@ -1,0 +1,18 @@
+0 verbose cli /usr/local/bin/node /usr/local/lib/node_modules/npm/bin/npm-cli.js
+1 info using npm@10.9.8
+2 info using node@v22.22.3
+3 silly config load:file:/usr/local/lib/node_modules/npm/npmrc
+4 silly config load:file:/Users/mac/Documents/WIP/Developer/webProjects/She-pioneers/frontend/.npmrc
+5 silly config load:file:/Users/mac/Documents/WIP/Developer/webProjects/She-pioneers/frontend/public/.npmrc
+6 silly config load:file:/usr/local/etc/npmrc
+7 verbose title npm exec ng serve --host 127.0.0.1 --port 4300
+8 verbose argv "exec" "--" "ng" "serve" "--host" "127.0.0.1" "--port" "4300"
+9 verbose logfile logs-max:10 dir:/Users/mac/Documents/WIP/Developer/webProjects/She-pioneers/frontend/public/.npm/_logs/2026-05-18T09_35_41_776Z-
+10 verbose logfile /Users/mac/Documents/WIP/Developer/webProjects/She-pioneers/frontend/public/.npm/_logs/2026-05-18T09_35_41_776Z-debug-0.log
+11 silly logfile done cleaning log files
+12 verbose cwd /Users/mac/Documents/WIP/Developer/webProjects/She-pioneers/frontend
+13 verbose os Darwin 21.6.0
+14 verbose node v22.22.3
+15 verbose npm  v10.9.8
+16 verbose exit 127
+17 verbose code 127

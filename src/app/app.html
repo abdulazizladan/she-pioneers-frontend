@@ -1,344 +1,1066 @@
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
-<!-- * * * * * * * * * * * The content below * * * * * * * * * * * -->
-<!-- * * * * * * * * * * is only a placeholder * * * * * * * * * * -->
-<!-- * * * * * * * * * * and can be replaced.  * * * * * * * * * * -->
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
-<!-- * * * * * * * * * Delete the template below * * * * * * * * * -->
-<!-- * * * * * * * to get started with your project! * * * * * * * -->
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+<!-- Header Navigation -->
+<header id="home" class="fixed top-0 left-0 w-full z-50 transition-all duration-300" [class.bg-brand-white]="scrolled()"
+  [class.bg-white]="!scrolled()" [class.shadow-xl]="scrolled()" [class.py-3]="scrolled()" [class.py-5]="!scrolled()">
+  <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+    <!-- Brand Logo -->
+    <a (click)="scrollTo('home', $event)" href="#" class="flex items-center gap-3 group">
+      <div
+        class="relative w-10 h-10 flex items-center justify-center bg-white shadow-md overflow-hidden transition-transform duration-500 group-hover:rotate-12">
+        <div class="w-full h-full bg-cover bg-center"
+          style="background-image: url('/images/she-pioneers-foundation-logo.jpg');">
+        </div>
+      </div>
+      <div>
+        <span
+          class="block font-heading font-extrabold text-blue text-lg tracking-wider leading-none">SHE-PIONEERS</span>
+        <span
+          class="block font-tagline text-[10px] text-brand-coral font-bold tracking-[0.25em] mt-0.5 leading-none">SEE
+          HER EXCEL</span>
+      </div>
+    </a>
 
-<style>
-  :host {
-    --bright-blue: oklch(51.01% 0.274 263.83);
-    --electric-violet: oklch(53.18% 0.28 296.97);
-    --french-violet: oklch(47.66% 0.246 305.88);
-    --vivid-pink: oklch(69.02% 0.277 332.77);
-    --hot-red: oklch(61.42% 0.238 15.34);
-    --orange-red: oklch(63.32% 0.24 31.68);
+    <!-- Desktop Navigation Menu -->
+    <nav class="hidden lg:flex items-center gap-8">
+      @for (item of navItems; track item.id) {
+      <a (click)="scrollTo(item.id, $event)" [href]="'#' + item.id"
+        class="font-medium text-sm text-blue hover:text-brand-coral transition-colors duration-200"
+        [class.text-brand-coral]="activeSection() === item.id">
+        {{ item.label }}
+      </a>
+      }
 
-    --gray-900: oklch(19.37% 0.006 300.98);
-    --gray-700: oklch(36.98% 0.014 302.71);
-    --gray-400: oklch(70.9% 0.015 304.04);
+      <!-- Donate CTA — highlighted with coral pulse ring -->
+      <a (click)="scrollTo('donate', $event)" href="#donate"
+        class="relative inline-flex items-center gap-2 px-5 py-2.5 rounded-lg font-heading font-bold text-xs uppercase tracking-widest transition-all duration-300"
+        style="background: linear-gradient(135deg, #DE4F4F, #c43c3c); color: #fff; box-shadow: 0 4px 14px rgba(222,79,79,0.35);">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+          stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+        </svg>
+        Donate
+        <!-- Pulsing dot badge -->
+        <span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-white animate-ping opacity-75"></span>
+        <span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-white"></span>
+      </a>
+    </nav>
 
-    --red-to-pink-to-purple-vertical-gradient: linear-gradient(
-      180deg,
-      var(--orange-red) 0%,
-      var(--vivid-pink) 50%,
-      var(--electric-violet) 100%
-    );
-
-    --red-to-pink-to-purple-horizontal-gradient: linear-gradient(
-      90deg,
-      var(--orange-red) 0%,
-      var(--vivid-pink) 50%,
-      var(--electric-violet) 100%
-    );
-
-    --pill-accent: var(--bright-blue);
-
-    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-      Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
-      "Segoe UI Symbol";
-    box-sizing: border-box;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    display: block;
-    height: 100dvh;
-  }
-
-  h1 {
-    font-size: 3.125rem;
-    color: var(--gray-900);
-    font-weight: 500;
-    line-height: 100%;
-    letter-spacing: -0.125rem;
-    margin: 0;
-    font-family: "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-      Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
-      "Segoe UI Symbol";
-  }
-
-  p {
-    margin: 0;
-    color: var(--gray-700);
-  }
-
-  main {
-    width: 100%;
-    min-height: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 1rem;
-    box-sizing: inherit;
-    position: relative;
-  }
-
-  .angular-logo {
-    max-width: 9.2rem;
-  }
-
-  .content {
-    display: flex;
-    justify-content: space-around;
-    width: 100%;
-    max-width: 700px;
-    margin-bottom: 3rem;
-  }
-
-  .content h1 {
-    margin-top: 1.75rem;
-  }
-
-  .content p {
-    margin-top: 1.5rem;
-  }
-
-  .divider {
-    width: 1px;
-    background: var(--red-to-pink-to-purple-vertical-gradient);
-    margin-inline: 0.5rem;
-  }
-
-  .pill-group {
-    display: flex;
-    flex-direction: column;
-    align-items: start;
-    flex-wrap: wrap;
-    gap: 1.25rem;
-  }
-
-  .pill {
-    display: flex;
-    align-items: center;
-    --pill-accent: var(--bright-blue);
-    background: color-mix(in srgb, var(--pill-accent) 5%, transparent);
-    color: var(--pill-accent);
-    padding-inline: 0.75rem;
-    padding-block: 0.375rem;
-    border-radius: 2.75rem;
-    border: 0;
-    transition: background 0.3s ease;
-    font-family: var(--inter-font);
-    font-size: 0.875rem;
-    font-style: normal;
-    font-weight: 500;
-    line-height: 1.4rem;
-    letter-spacing: -0.00875rem;
-    text-decoration: none;
-    white-space: nowrap;
-  }
-
-  .pill:hover {
-    background: color-mix(in srgb, var(--pill-accent) 15%, transparent);
-  }
-
-  .pill-group .pill:nth-child(6n + 1) {
-    --pill-accent: var(--bright-blue);
-  }
-  .pill-group .pill:nth-child(6n + 2) {
-    --pill-accent: var(--electric-violet);
-  }
-  .pill-group .pill:nth-child(6n + 3) {
-    --pill-accent: var(--french-violet);
-  }
-
-  .pill-group .pill:nth-child(6n + 4),
-  .pill-group .pill:nth-child(6n + 5),
-  .pill-group .pill:nth-child(6n + 6) {
-    --pill-accent: var(--hot-red);
-  }
-
-  .pill-group svg {
-    margin-inline-start: 0.25rem;
-  }
-
-  .social-links {
-    display: flex;
-    align-items: center;
-    gap: 0.73rem;
-    margin-top: 1.5rem;
-  }
-
-  .social-links path {
-    transition: fill 0.3s ease;
-    fill: var(--gray-400);
-  }
-
-  .social-links a:hover svg path {
-    fill: var(--gray-900);
-  }
-
-  @media screen and (max-width: 650px) {
-    .content {
-      flex-direction: column;
-      width: max-content;
-    }
-
-    .divider {
-      height: 1px;
-      width: 100%;
-      background: var(--red-to-pink-to-purple-horizontal-gradient);
-      margin-block: 1.5rem;
-    }
-  }
-</style>
-
-<main class="main">
-  <div class="content">
-    <div class="left-side">
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 982 239"
-        fill="none"
-        class="angular-logo"
-      >
-        <g clip-path="url(#a)">
-          <path
-            fill="url(#b)"
-            d="M388.676 191.625h30.849L363.31 31.828h-35.758l-56.215 159.797h30.848l13.174-39.356h60.061l13.256 39.356Zm-65.461-62.675 21.602-64.311h1.227l21.602 64.311h-44.431Zm126.831-7.527v70.202h-28.23V71.839h27.002v20.374h1.392c2.782-6.71 7.2-12.028 13.255-15.956 6.056-3.927 13.584-5.89 22.503-5.89 8.264 0 15.465 1.8 21.684 5.318 6.137 3.518 10.964 8.673 14.319 15.382 3.437 6.71 5.074 14.81 4.992 24.383v76.175h-28.23v-71.92c0-8.019-2.046-14.237-6.219-18.819-4.173-4.5-9.819-6.791-17.102-6.791-4.91 0-9.328 1.063-13.174 3.272-3.846 2.128-6.792 5.237-9.001 9.328-2.046 4.009-3.191 8.918-3.191 14.728ZM589.233 239c-10.147 0-18.82-1.391-26.103-4.091-7.282-2.7-13.092-6.382-17.511-10.964-4.418-4.582-7.528-9.655-9.164-15.219l25.448-6.136c1.145 2.372 2.782 4.663 4.991 6.954 2.209 2.291 5.155 4.255 8.837 5.81 3.683 1.554 8.428 2.291 14.074 2.291 8.019 0 14.647-1.964 19.884-5.81 5.237-3.845 7.856-10.227 7.856-19.064v-22.665h-1.391c-1.473 2.946-3.601 5.892-6.383 9.001-2.782 3.109-6.464 5.645-10.965 7.691-4.582 2.046-10.228 3.109-17.101 3.109-9.165 0-17.511-2.209-25.039-6.545-7.446-4.337-13.42-10.883-17.757-19.474-4.418-8.673-6.628-19.473-6.628-32.565 0-13.091 2.21-24.301 6.628-33.383 4.419-9.082 10.311-15.955 17.839-20.7 7.528-4.746 15.874-7.037 25.039-7.037 7.037 0 12.846 1.145 17.347 3.518 4.582 2.373 8.182 5.236 10.883 8.51 2.7 3.272 4.746 6.382 6.137 9.327h1.554v-19.8h27.821v121.749c0 10.228-2.454 18.737-7.364 25.447-4.91 6.709-11.538 11.7-20.048 15.055-8.509 3.355-18.165 4.991-28.884 4.991Zm.245-71.266c5.974 0 11.047-1.473 15.302-4.337 4.173-2.945 7.446-7.118 9.573-12.519 2.21-5.482 3.274-12.027 3.274-19.637 0-7.609-1.064-14.155-3.274-19.8-2.127-5.646-5.318-10.064-9.491-13.255-4.174-3.11-9.329-4.746-15.384-4.746s-11.537 1.636-15.792 4.91c-4.173 3.272-7.365 7.772-9.492 13.418-2.128 5.727-3.191 12.191-3.191 19.392 0 7.2 1.063 13.745 3.273 19.228 2.127 5.482 5.318 9.736 9.573 12.764 4.174 3.027 9.41 4.582 15.629 4.582Zm141.56-26.51V71.839h28.23v119.786h-27.412v-21.273h-1.227c-2.7 6.709-7.119 12.191-13.338 16.446-6.137 4.255-13.747 6.382-22.748 6.382-7.855 0-14.81-1.718-20.783-5.237-5.974-3.518-10.72-8.591-14.075-15.382-3.355-6.709-5.073-14.891-5.073-24.464V71.839h28.312v71.921c0 7.609 2.046 13.664 6.219 18.083 4.173 4.5 9.655 6.709 16.365 6.709 4.173 0 8.183-.982 12.111-3.028 3.927-2.045 7.118-5.072 9.655-9.082 2.537-4.091 3.764-9.164 3.764-15.218Zm65.707-109.395v159.796h-28.23V31.828h28.23Zm44.841 162.169c-7.61 0-14.402-1.391-20.457-4.091-6.055-2.7-10.883-6.791-14.32-12.109-3.518-5.319-5.237-11.946-5.237-19.801 0-6.791 1.228-12.355 3.765-16.773 2.536-4.419 5.891-7.937 10.228-10.637 4.337-2.618 9.164-4.664 14.647-6.055 5.4-1.391 11.046-2.373 16.856-3.027 7.037-.737 12.683-1.391 17.102-1.964 4.337-.573 7.528-1.555 9.574-2.782 1.963-1.309 3.027-3.273 3.027-5.973v-.491c0-5.891-1.718-10.391-5.237-13.664-3.518-3.191-8.51-4.828-15.056-4.828-6.955 0-12.356 1.473-16.447 4.5-4.009 3.028-6.71 6.546-8.183 10.719l-26.348-3.764c2.046-7.282 5.483-13.336 10.31-18.328 4.746-4.909 10.638-8.59 17.511-11.045 6.955-2.455 14.565-3.682 22.912-3.682 5.809 0 11.537.654 17.265 2.045s10.965 3.6 15.711 6.71c4.746 3.109 8.51 7.282 11.455 12.6 2.864 5.318 4.337 11.946 4.337 19.883v80.184h-27.166v-16.446h-.9c-1.719 3.355-4.092 6.464-7.201 9.328-3.109 2.864-6.955 5.237-11.619 6.955-4.828 1.718-10.229 2.536-16.529 2.536Zm7.364-20.701c5.646 0 10.556-1.145 14.729-3.354 4.173-2.291 7.364-5.237 9.655-9.001 2.292-3.763 3.355-7.854 3.355-12.273v-14.155c-.9.737-2.373 1.391-4.5 2.046-2.128.654-4.419 1.145-7.037 1.636-2.619.491-5.155.9-7.692 1.227-2.537.328-4.746.655-6.628.901-4.173.572-8.019 1.472-11.292 2.781-3.355 1.31-5.973 3.11-7.855 5.401-1.964 2.291-2.864 5.318-2.864 8.918 0 5.237 1.882 9.164 5.728 11.782 3.682 2.782 8.51 4.091 14.401 4.091Zm64.643 18.328V71.839h27.412v19.965h1.227c2.21-6.955 5.974-12.274 11.292-16.038 5.319-3.763 11.456-5.645 18.329-5.645 1.555 0 3.355.082 5.237.163 1.964.164 3.601.328 4.91.573v25.938c-1.227-.41-3.109-.819-5.646-1.146a58.814 58.814 0 0 0-7.446-.49c-5.155 0-9.738 1.145-13.829 3.354-4.091 2.209-7.282 5.236-9.655 9.164-2.373 3.927-3.519 8.427-3.519 13.5v70.448h-28.312ZM222.077 39.192l-8.019 125.923L137.387 0l84.69 39.192Zm-53.105 162.825-57.933 33.056-57.934-33.056 11.783-28.556h92.301l11.783 28.556ZM111.039 62.675l30.357 73.803H80.681l30.358-73.803ZM7.937 165.115 0 39.192 84.69 0 7.937 165.115Z"
-          />
-          <path
-            fill="url(#c)"
-            d="M388.676 191.625h30.849L363.31 31.828h-35.758l-56.215 159.797h30.848l13.174-39.356h60.061l13.256 39.356Zm-65.461-62.675 21.602-64.311h1.227l21.602 64.311h-44.431Zm126.831-7.527v70.202h-28.23V71.839h27.002v20.374h1.392c2.782-6.71 7.2-12.028 13.255-15.956 6.056-3.927 13.584-5.89 22.503-5.89 8.264 0 15.465 1.8 21.684 5.318 6.137 3.518 10.964 8.673 14.319 15.382 3.437 6.71 5.074 14.81 4.992 24.383v76.175h-28.23v-71.92c0-8.019-2.046-14.237-6.219-18.819-4.173-4.5-9.819-6.791-17.102-6.791-4.91 0-9.328 1.063-13.174 3.272-3.846 2.128-6.792 5.237-9.001 9.328-2.046 4.009-3.191 8.918-3.191 14.728ZM589.233 239c-10.147 0-18.82-1.391-26.103-4.091-7.282-2.7-13.092-6.382-17.511-10.964-4.418-4.582-7.528-9.655-9.164-15.219l25.448-6.136c1.145 2.372 2.782 4.663 4.991 6.954 2.209 2.291 5.155 4.255 8.837 5.81 3.683 1.554 8.428 2.291 14.074 2.291 8.019 0 14.647-1.964 19.884-5.81 5.237-3.845 7.856-10.227 7.856-19.064v-22.665h-1.391c-1.473 2.946-3.601 5.892-6.383 9.001-2.782 3.109-6.464 5.645-10.965 7.691-4.582 2.046-10.228 3.109-17.101 3.109-9.165 0-17.511-2.209-25.039-6.545-7.446-4.337-13.42-10.883-17.757-19.474-4.418-8.673-6.628-19.473-6.628-32.565 0-13.091 2.21-24.301 6.628-33.383 4.419-9.082 10.311-15.955 17.839-20.7 7.528-4.746 15.874-7.037 25.039-7.037 7.037 0 12.846 1.145 17.347 3.518 4.582 2.373 8.182 5.236 10.883 8.51 2.7 3.272 4.746 6.382 6.137 9.327h1.554v-19.8h27.821v121.749c0 10.228-2.454 18.737-7.364 25.447-4.91 6.709-11.538 11.7-20.048 15.055-8.509 3.355-18.165 4.991-28.884 4.991Zm.245-71.266c5.974 0 11.047-1.473 15.302-4.337 4.173-2.945 7.446-7.118 9.573-12.519 2.21-5.482 3.274-12.027 3.274-19.637 0-7.609-1.064-14.155-3.274-19.8-2.127-5.646-5.318-10.064-9.491-13.255-4.174-3.11-9.329-4.746-15.384-4.746s-11.537 1.636-15.792 4.91c-4.173 3.272-7.365 7.772-9.492 13.418-2.128 5.727-3.191 12.191-3.191 19.392 0 7.2 1.063 13.745 3.273 19.228 2.127 5.482 5.318 9.736 9.573 12.764 4.174 3.027 9.41 4.582 15.629 4.582Zm141.56-26.51V71.839h28.23v119.786h-27.412v-21.273h-1.227c-2.7 6.709-7.119 12.191-13.338 16.446-6.137 4.255-13.747 6.382-22.748 6.382-7.855 0-14.81-1.718-20.783-5.237-5.974-3.518-10.72-8.591-14.075-15.382-3.355-6.709-5.073-14.891-5.073-24.464V71.839h28.312v71.921c0 7.609 2.046 13.664 6.219 18.083 4.173 4.5 9.655 6.709 16.365 6.709 4.173 0 8.183-.982 12.111-3.028 3.927-2.045 7.118-5.072 9.655-9.082 2.537-4.091 3.764-9.164 3.764-15.218Zm65.707-109.395v159.796h-28.23V31.828h28.23Zm44.841 162.169c-7.61 0-14.402-1.391-20.457-4.091-6.055-2.7-10.883-6.791-14.32-12.109-3.518-5.319-5.237-11.946-5.237-19.801 0-6.791 1.228-12.355 3.765-16.773 2.536-4.419 5.891-7.937 10.228-10.637 4.337-2.618 9.164-4.664 14.647-6.055 5.4-1.391 11.046-2.373 16.856-3.027 7.037-.737 12.683-1.391 17.102-1.964 4.337-.573 7.528-1.555 9.574-2.782 1.963-1.309 3.027-3.273 3.027-5.973v-.491c0-5.891-1.718-10.391-5.237-13.664-3.518-3.191-8.51-4.828-15.056-4.828-6.955 0-12.356 1.473-16.447 4.5-4.009 3.028-6.71 6.546-8.183 10.719l-26.348-3.764c2.046-7.282 5.483-13.336 10.31-18.328 4.746-4.909 10.638-8.59 17.511-11.045 6.955-2.455 14.565-3.682 22.912-3.682 5.809 0 11.537.654 17.265 2.045s10.965 3.6 15.711 6.71c4.746 3.109 8.51 7.282 11.455 12.6 2.864 5.318 4.337 11.946 4.337 19.883v80.184h-27.166v-16.446h-.9c-1.719 3.355-4.092 6.464-7.201 9.328-3.109 2.864-6.955 5.237-11.619 6.955-4.828 1.718-10.229 2.536-16.529 2.536Zm7.364-20.701c5.646 0 10.556-1.145 14.729-3.354 4.173-2.291 7.364-5.237 9.655-9.001 2.292-3.763 3.355-7.854 3.355-12.273v-14.155c-.9.737-2.373 1.391-4.5 2.046-2.128.654-4.419 1.145-7.037 1.636-2.619.491-5.155.9-7.692 1.227-2.537.328-4.746.655-6.628.901-4.173.572-8.019 1.472-11.292 2.781-3.355 1.31-5.973 3.11-7.855 5.401-1.964 2.291-2.864 5.318-2.864 8.918 0 5.237 1.882 9.164 5.728 11.782 3.682 2.782 8.51 4.091 14.401 4.091Zm64.643 18.328V71.839h27.412v19.965h1.227c2.21-6.955 5.974-12.274 11.292-16.038 5.319-3.763 11.456-5.645 18.329-5.645 1.555 0 3.355.082 5.237.163 1.964.164 3.601.328 4.91.573v25.938c-1.227-.41-3.109-.819-5.646-1.146a58.814 58.814 0 0 0-7.446-.49c-5.155 0-9.738 1.145-13.829 3.354-4.091 2.209-7.282 5.236-9.655 9.164-2.373 3.927-3.519 8.427-3.519 13.5v70.448h-28.312ZM222.077 39.192l-8.019 125.923L137.387 0l84.69 39.192Zm-53.105 162.825-57.933 33.056-57.934-33.056 11.783-28.556h92.301l11.783 28.556ZM111.039 62.675l30.357 73.803H80.681l30.358-73.803ZM7.937 165.115 0 39.192 84.69 0 7.937 165.115Z"
-          />
-        </g>
-        <defs>
-          <radialGradient
-            id="c"
-            cx="0"
-            cy="0"
-            r="1"
-            gradientTransform="rotate(118.122 171.182 60.81) scale(205.794)"
-            gradientUnits="userSpaceOnUse"
-          >
-            <stop stop-color="#FF41F8" />
-            <stop offset=".707" stop-color="#FF41F8" stop-opacity=".5" />
-            <stop offset="1" stop-color="#FF41F8" stop-opacity="0" />
-          </radialGradient>
-          <linearGradient
-            id="b"
-            x1="0"
-            x2="982"
-            y1="192"
-            y2="192"
-            gradientUnits="userSpaceOnUse"
-          >
-            <stop stop-color="#F0060B" />
-            <stop offset="0" stop-color="#F0070C" />
-            <stop offset=".526" stop-color="#CC26D5" />
-            <stop offset="1" stop-color="#7702FF" />
-          </linearGradient>
-          <clipPath id="a"><path fill="#fff" d="M0 0h982v239H0z" /></clipPath>
-        </defs>
-      </svg>
-      <h1>Hello, {{ title() }}</h1>
-      <p>Congratulations! Your app is running. 🎉</p>
-    </div>
-    <div class="divider" role="separator" aria-label="Divider"></div>
-    <div class="right-side">
-      <div class="pill-group">
-        @for (item of [
-          { title: 'Explore the Docs', link: 'https://angular.dev' },
-          { title: 'Learn with Tutorials', link: 'https://angular.dev/tutorials' },
-          { title: 'Prompt and best practices for AI', link: 'https://angular.dev/ai/develop-with-ai'},
-          { title: 'CLI Docs', link: 'https://angular.dev/tools/cli' },
-          { title: 'Angular Language Service', link: 'https://angular.dev/tools/language-service' },
-          { title: 'Angular DevTools', link: 'https://angular.dev/tools/devtools' },
-        ]; track item.title) {
-          <a
-            class="pill"
-            [href]="item.link"
-            target="_blank"
-            rel="noopener"
-          >
-            <span>{{ item.title }}</span>
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              height="14"
-              viewBox="0 -960 960 960"
-              width="14"
-              fill="currentColor"
-            >
-              <path
-                d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h280v80H200v560h560v-280h80v280q0 33-23.5 56.5T760-120H200Zm188-212-56-56 372-372H560v-80h280v280h-80v-144L388-332Z"
-              />
-            </svg>
-          </a>
+    <!-- Mobile Hamburger Toggle -->
+    <button (click)="toggleMobileMenu()"
+      class="lg:hidden text-white hover:text-brand-coral focus:outline-none transition-colors" aria-label="Toggle Menu"
+      [attr.aria-expanded]="mobileMenuOpen()">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        @if (!mobileMenuOpen()) {
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16" />
+        } @else {
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
         }
-      </div>
-      <div class="social-links">
-        <a
-          href="https://github.com/angular/angular"
-          aria-label="Github"
-          target="_blank"
-          rel="noopener"
-        >
-          <svg
-            width="25"
-            height="24"
-            viewBox="0 0 25 24"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            alt="Github"
-          >
-            <path
-              d="M12.3047 0C5.50634 0 0 5.50942 0 12.3047C0 17.7423 3.52529 22.3535 8.41332 23.9787C9.02856 24.0946 9.25414 23.7142 9.25414 23.3871C9.25414 23.0949 9.24389 22.3207 9.23876 21.2953C5.81601 22.0377 5.09414 19.6444 5.09414 19.6444C4.53427 18.2243 3.72524 17.8449 3.72524 17.8449C2.61064 17.082 3.81137 17.0973 3.81137 17.0973C5.04697 17.1835 5.69604 18.3647 5.69604 18.3647C6.79321 20.2463 8.57636 19.7029 9.27978 19.3881C9.39052 18.5924 9.70736 18.0499 10.0591 17.7423C7.32641 17.4347 4.45429 16.3765 4.45429 11.6618C4.45429 10.3185 4.9311 9.22133 5.72065 8.36C5.58222 8.04931 5.16694 6.79833 5.82831 5.10337C5.82831 5.10337 6.85883 4.77319 9.2121 6.36459C10.1965 6.09082 11.2424 5.95546 12.2883 5.94931C13.3342 5.95546 14.3801 6.09082 15.3644 6.36459C17.7023 4.77319 18.7328 5.10337 18.7328 5.10337C19.3942 6.79833 18.9789 8.04931 18.8559 8.36C19.6403 9.22133 20.1171 10.3185 20.1171 11.6618C20.1171 16.3888 17.2409 17.4296 14.5031 17.7321C14.9338 18.1012 15.3337 18.8559 15.3337 20.0084C15.3337 21.6552 15.3183 22.978 15.3183 23.3779C15.3183 23.7009 15.5336 24.0854 16.1642 23.9623C21.0871 22.3484 24.6094 17.7341 24.6094 12.3047C24.6094 5.50942 19.0999 0 12.3047 0Z"
-            />
-          </svg>
-        </a>
-        <a
-          href="https://x.com/angular"
-          aria-label="X"
-          target="_blank"
-          rel="noopener"
-        >
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            alt="X"
-          >
-            <path
-              d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
-            />
-          </svg>
-        </a>
-        <a
-          href="https://www.youtube.com/channel/UCbn1OgGei-DV7aSRo_HaAiw"
-          aria-label="Youtube"
-          target="_blank"
-          rel="noopener"
-        >
-          <svg
-            width="29"
-            height="20"
-            viewBox="0 0 29 20"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            alt="Youtube"
-          >
-            <path
-              fill-rule="evenodd"
-              clip-rule="evenodd"
-              d="M27.4896 1.52422C27.9301 1.96749 28.2463 2.51866 28.4068 3.12258C29.0004 5.35161 29.0004 10 29.0004 10C29.0004 10 29.0004 14.6484 28.4068 16.8774C28.2463 17.4813 27.9301 18.0325 27.4896 18.4758C27.0492 18.9191 26.5 19.2389 25.8972 19.4032C23.6778 20 14.8068 20 14.8068 20C14.8068 20 5.93586 20 3.71651 19.4032C3.11363 19.2389 2.56449 18.9191 2.12405 18.4758C1.68361 18.0325 1.36732 17.4813 1.20683 16.8774C0.613281 14.6484 0.613281 10 0.613281 10C0.613281 10 0.613281 5.35161 1.20683 3.12258C1.36732 2.51866 1.68361 1.96749 2.12405 1.52422C2.56449 1.08095 3.11363 0.76113 3.71651 0.596774C5.93586 0 14.8068 0 14.8068 0C14.8068 0 23.6778 0 25.8972 0.596774C26.5 0.76113 27.0492 1.08095 27.4896 1.52422ZM19.3229 10L11.9036 5.77905V14.221L19.3229 10Z"
-            />
-          </svg>
-        </a>
-      </div>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Dropdown Navigation -->
+  <div class="lg:hidden transition-all duration-300 overflow-hidden border-slate-800 bg-brand-purple"
+    [class.max-h-0]="!mobileMenuOpen()" [class.max-h-[500px]]="mobileMenuOpen()" [class.border-t]="mobileMenuOpen()">
+    <div class="px-6 py-4 flex flex-col gap-4">
+      @for (item of navItems; track item.id) {
+      <a (click)="scrollTo(item.id, $event)" [href]="'#' + item.id"
+        class="py-2 text-slate-200 hover:text-brand-coral font-medium border-b border-slate-800/50"
+        [class.text-brand-coral]="activeSection() === item.id">
+        {{ item.mobileLabel }}
+      </a>
+      }
+      <!-- Donate link in mobile nav -->
+      <a (click)="scrollTo('donate', $event)" href="#donate"
+        class="py-2 font-bold border-b border-slate-800/50 flex items-center gap-2" style="color: #DE4F4F;">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+          stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+        </svg>
+        Donate Now
+      </a>
+      <a (click)="scrollTo('contact', $event)" href="#contact" class="btn-primary text-center py-3 mt-2">
+        Get Involved
+      </a>
     </div>
   </div>
+</header>
+
+<main class="w-full overflow-hidden">
+
+  <!-- Hero Section -->
+  <section class="relative min-h-[95vh] flex items-center justify-center bg-brand-purple text-white pt-24">
+
+    <!-- ── Blurred photo slideshow background ──────────────────────────── -->
+    <div class="absolute inset-0 overflow-hidden">
+      <div class="hero-slide"></div>
+      <div class="hero-slide"></div>
+      <div class="hero-slide"></div>
+      <div class="hero-slide"></div>
+    </div>
+
+    <!-- Dark purple overlay keeps text legible over photos -->
+    <div class="absolute inset-0 bg-brand-purple/70"></div>
+
+    <!-- Radial colour accents on top of overlay -->
+    <div
+      class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(26,124,128,0.25),transparent_50%),radial-gradient(ellipse_at_bottom_left,rgba(222,79,79,0.2),transparent_50%)]">
+    </div>
+
+    <!-- Fine-line accent shapes -->
+    <div class="absolute top-[25%] left-[10%] w-72 h-72 rounded-full bg-brand-teal/10 blur-[80px]"></div>
+    <div class="absolute bottom-[20%] right-[15%] w-80 h-80 rounded-full bg-brand-coral/10 blur-[100px]"></div>
+
+    <div class="relative max-w-7xl mx-auto px-6 py-20 z-10 text-center flex flex-col items-center">
+      <!-- Tagline block -->
+      <div
+        class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-brand-coral/30 bg-brand-coral/10 mb-8 animate-fade-in">
+        <span class="w-2 h-2 rounded-full bg-brand-coral animate-pulse"></span>
+        <span class="font-tagline text-[11px] font-bold text-brand-coral tracking-[0.25em]">SEE HER EXCEL</span>
+      </div>
+
+      <!-- Majestic H1 -->
+      <h1
+        class="text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tight uppercase max-w-5xl leading-tight md:leading-[1.1] mb-6 animate-fade-in-up">
+        SHE-PIONEERS<br class="hidden sm:inline"> FOUNDATION
+      </h1>
+
+      <!-- Subtitle -->
+      <p class="text-lg md:text-xl text-slate-300 max-w-3xl mx-auto font-light leading-relaxed mb-12 animate-fade-in-up"
+        style="animation-delay: 0.2s">
+        Uplifting women and girls through education, transformative mentorship, and economic opportunities for a
+        brighter, more equitable world.
+      </p>
+
+      <!-- Action CTAs -->
+      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center animate-fade-in-up"
+        style="animation-delay: 0.4s">
+        <a (click)="scrollTo('programs', $event)" href="#programs"
+          class="btn-primary text-base px-8 py-4 flex items-center gap-2">
+          Discover Our Work
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+          </svg>
+        </a>
+        <a (click)="scrollTo('contact', $event)" href="#contact" class="btn-secondary text-base px-8 py-4">
+          Support Our Cause
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-24 bg-white relative">
+    <div class="max-w-7xl mx-auto px-6">
+
+      <!-- Title block -->
+      <div class="text-center mb-16 reveal-on-scroll">
+        <span class="font-tagline text-xs font-bold text-brand-teal tracking-[0.2em] block mb-2">WHO WE ARE</span>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-brand-purple uppercase tracking-tight">Our Mission & Values
+        </h2>
+        <div class="brand-divider"></div>
+        <p class="text-slate-500 font-subheading text-lg max-w-xl mx-auto mt-4 italic">
+          "Creating a world where every woman has the power and resources to succeed."
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Text details -->
+        <div class="lg:col-span-7 space-y-8 reveal-on-scroll">
+          <h3 class="text-2xl md:text-3xl font-extrabold text-slate-800 leading-tight">
+            Empowering the Next Generation of Female Pioneers
+          </h3>
+          <p class="text-slate-600 text-base md:text-lg leading-relaxed">
+            SHE-Pioneers Foundation is a forward-thinking non-profit organization dedicated to fostering structural
+            equality, personal growth, and financial autonomy for women and young girls. Through academic scholarships,
+            structured mentorships, technical skill bootcamps, and direct community investments, we remove barriers and
+            open doors to lifelong achievement.
+          </p>
+
+          <!-- Mission vs Vision Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
+            <!-- Mission -->
+            <div
+              class="p-6 bg-slate-50 rounded-xl border border-slate-100 shadow-sm hover:border-brand-purple/20 transition-all duration-300">
+              <div
+                class="w-10 h-10 rounded-lg bg-brand-purple/10 flex items-center justify-center text-brand-purple mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+              </div>
+              <h4 class="font-heading font-bold text-slate-800 mb-2 uppercase text-sm tracking-wider">Our Mission</h4>
+              <p class="text-slate-500 text-sm leading-relaxed">
+                To build sustainable support structures that allow women and girls to realize their full leadership,
+                educational, and economic potential.
+              </p>
+            </div>
+
+            <!-- Vision -->
+            <div
+              class="p-6 bg-slate-50 rounded-xl border border-slate-100 shadow-sm hover:border-brand-teal/20 transition-all duration-300">
+              <div class="w-10 h-10 rounded-lg bg-brand-teal/10 flex items-center justify-center text-brand-teal mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+              </div>
+              <h4 class="font-heading font-bold text-slate-800 mb-2 uppercase text-sm tracking-wider">Our Vision</h4>
+              <p class="text-slate-500 text-sm leading-relaxed">
+                An equitable world where every woman possesses the agency, education, and resources to shape her own
+                destiny and uplift her community.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Graphic Badge panel -->
+        <div class="lg:col-span-5 reveal-on-scroll">
+          <div
+            class="relative p-8 bg-gradient-to-tr from-brand-purple to-brand-teal rounded-3xl text-white shadow-xl overflow-hidden min-h-[350px] flex flex-col justify-between">
+            <!-- Decorative circle -->
+            <div class="absolute -right-10 -top-10 w-48 h-48 rounded-full bg-white/10 blur-xl"></div>
+            <div class="absolute -left-10 -bottom-10 w-40 h-40 rounded-full bg-brand-coral/20 blur-xl"></div>
+
+            <div class="relative z-10">
+              <span
+                class="font-tagline text-[10px] tracking-[0.2em] bg-white/20 px-3 py-1 rounded-full text-white font-bold uppercase inline-block mb-6">
+                Core Foundations
+              </span>
+              <h3 class="text-3xl font-extrabold leading-tight mb-4 uppercase">
+                100% DEDICATED TO SOCIAL PROGRESS
+              </h3>
+              <p class="text-slate-100 text-sm font-light leading-relaxed">
+                We design and drive localized solutions for structural poverty and educational disparity. Every program
+                is built upon real community partnership.
+              </p>
+            </div>
+
+            <!-- List of core values -->
+            <div class="relative z-10 grid grid-cols-2 gap-4 mt-8 pt-6 border-t border-white/20">
+              <div class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-coral"></span>
+                <span class="text-xs font-semibold uppercase tracking-wider">Gender Equity</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-coral"></span>
+                <span class="text-xs font-semibold uppercase tracking-wider">Resilience</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-coral"></span>
+                <span class="text-xs font-semibold uppercase tracking-wider">Sisterhood</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-coral"></span>
+                <span class="text-xs font-semibold uppercase tracking-wider">Leadership</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Programs Section -->
+  <section id="programs" class="py-24 bg-slate-50 relative">
+    <div class="max-w-7xl mx-auto px-6">
+
+      <!-- Title block -->
+      <div class="text-center mb-16 reveal-on-scroll">
+        <span class="font-tagline text-xs font-bold text-brand-coral tracking-[0.2em] block mb-2">WHAT WE DO</span>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-brand-purple uppercase tracking-tight">Our Core Initiatives
+        </h2>
+        <div class="brand-divider"></div>
+        <p class="text-slate-500 max-w-xl mx-auto mt-4 text-sm md:text-base">
+          Creating pathways for individual growth, professional skill building, and localized sustainable communities.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+        <!-- Program 1: Scholarships -->
+        <div
+          class="bg-white rounded-2xl border border-slate-100 shadow-md hover:shadow-xl hover:-translate-y-2 transition-all duration-300 overflow-hidden flex flex-col h-full reveal-on-scroll">
+          <div class="relative h-44 bg-brand-purple/10 flex items-center justify-center p-4">
+            <div class="absolute inset-0 bg-gradient-to-b from-brand-purple/20 to-transparent"></div>
+            <!-- Beautiful representation SVG -->
+            <div class="w-full h-full bg-cover bg-center" style="background-image: url('/images/scholarship.jpg');">
+            </div>
+          </div>
+          <div class="p-6 flex flex-col justify-between flex-grow">
+            <div>
+              <h3 class="font-heading font-bold text-slate-800 text-lg uppercase mb-3">Scholarships & Education</h3>
+              <p class="text-slate-500 text-sm leading-relaxed">
+                We provide financial aid, school supplies, and educational resources to empower young girls and
+                vulnerable women to access high-quality education from primary through secondary school.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-50">
+              <span class="text-xs font-semibold text-brand-purple uppercase tracking-wider flex items-center gap-1">
+                Access Opportunity
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
+                </svg>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Program 2: Mentorship -->
+        <div
+          class="bg-white rounded-2xl border border-slate-100 shadow-md hover:shadow-xl hover:-translate-y-2 transition-all duration-300 overflow-hidden flex flex-col h-full reveal-on-scroll"
+          style="transition-delay: 0.1s">
+          <div class="relative h-44 bg-brand-coral/10 flex items-center justify-center p-4">
+            <div class="absolute inset-0 bg-gradient-to-b from-brand-coral/20 to-transparent"></div>
+            <div class="w-full h-full bg-cover bg-center" style="background-image: url('/images/mentorship.jpg');">
+            </div>
+          </div>
+          <div class="p-6 flex flex-col justify-between flex-grow">
+            <div>
+              <h3 class="font-heading font-bold text-slate-800 text-lg uppercase mb-3">Mentorship Programs</h3>
+              <p class="text-slate-500 text-sm leading-relaxed">
+                Connecting aspiring young women with seasoned executives, academic leaders, and professionals for
+                structured career guidance, lifelong mental support, and robust professional development.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-50">
+              <span class="text-xs font-semibold text-brand-coral uppercase tracking-wider flex items-center gap-1">
+                Grow Networks
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
+                </svg>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Program 3: Skills Training -->
+        <div
+          class="bg-white rounded-2xl border border-slate-100 shadow-md hover:shadow-xl hover:-translate-y-2 transition-all duration-300 overflow-hidden flex flex-col h-full reveal-on-scroll"
+          style="transition-delay: 0.2s">
+          <div class="relative h-44 bg-brand-teal/10 flex items-center justify-center p-4">
+            <div class="absolute inset-0 bg-gradient-to-b from-brand-teal/20 to-transparent"></div>
+            <div class="w-full h-full bg-cover bg-center" style="background-image: url('/images/skills.jpg');">
+            </div>
+          </div>
+          <div class="p-6 flex flex-col justify-between flex-grow">
+            <div>
+              <h3 class="font-heading font-bold text-slate-800 text-lg uppercase mb-3">Skills & Leadership</h3>
+              <p class="text-slate-500 text-sm leading-relaxed">
+                Hands-on practical bootcamps designed to build critical skills for the modern marketplace, covering
+                digital and computer literacy, micro-enterprise creation, and financial management.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-50">
+              <span class="text-xs font-semibold text-brand-teal uppercase tracking-wider flex items-center gap-1">
+                Acquire Mastery
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
+                </svg>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Program 4: Community Empowerment -->
+        <div
+          class="bg-white rounded-2xl border border-slate-100 shadow-md hover:shadow-xl hover:-translate-y-2 transition-all duration-300 overflow-hidden flex flex-col h-full reveal-on-scroll"
+          style="transition-delay: 0.3s">
+          <div class="relative h-44 bg-brand-purple/10 flex items-center justify-center p-4">
+            <div class="absolute inset-0 bg-gradient-to-b from-brand-purple/20 to-transparent"></div>
+            <div class="w-full h-full bg-cover bg-center" style="background-image: url('/images/community.jpg');">
+            </div>
+          </div>
+          <div class="p-6 flex flex-col justify-between flex-grow">
+            <div>
+              <h3 class="font-heading font-bold text-slate-800 text-lg uppercase mb-3">Community Support</h3>
+              <p class="text-slate-500 text-sm leading-relaxed">
+                Investing in essential, localized infrastructure, such as clean water installations and hygienic
+                resources, to secure basic needs so that women and girls can safely learn and thrive.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-50">
+              <span class="text-xs font-semibold text-brand-purple uppercase tracking-wider flex items-center gap-1">
+                Strengthen Infrastructure
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
+                </svg>
+              </span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section id="gallery" class="py-24 bg-white relative">
+    <div class="max-w-7xl mx-auto px-6">
+
+      <!-- Title block -->
+      <div class="text-center mb-16 reveal-on-scroll">
+        <span class="font-tagline text-xs font-bold text-brand-teal tracking-[0.2em] block mb-2">GALLERY IN
+          ACTION</span>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-brand-purple uppercase tracking-tight">Programmes in
+          Pictures</h2>
+        <div class="brand-divider"></div>
+        <p class="text-slate-500 max-w-xl mx-auto mt-4 text-sm md:text-base">
+          Visual documentation of our active workshops, direct outreach initiatives, and structural development
+          programs.
+        </p>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <!-- Gallery Item 1 -->
+        <div
+          class="group relative rounded-2xl overflow-hidden shadow-lg aspect-[4/3] bg-brand-purple/5 border border-slate-100 reveal-on-scroll">
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-brand-purple to-brand-teal/20 opacity-0 group-hover:opacity-90 transition-opacity duration-300 z-10 flex flex-col justify-end p-6">
+            <span class="text-brand-coral font-tagline text-[10px] font-bold tracking-widest block mb-1">SKILLS
+              BOOTCAMP</span>
+            <h4 class="text-white font-heading font-bold text-lg uppercase">Digital Skills Workshop</h4>
+            <p class="text-slate-200 text-xs mt-1">Teaching web literacy & computational concepts to adolescent girls.
+            </p>
+          </div>
+          <!-- Premium abstract vector shape styling placeholder for modern feel -->
+          <div
+            class="absolute inset-0 flex items-center justify-center bg-gradient-to-tr from-brand-purple/10 to-brand-teal/5">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="w-24 h-24 text-brand-purple/20">
+              <rect x="15" y="25" width="70" height="50" rx="6" fill="currentColor" />
+              <line x1="25" y1="60" x2="75" y2="60" stroke="#FFFFFF" stroke-width="2" />
+              <circle cx="50" cy="40" r="10" fill="#DE4F4F" opacity="0.6" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Gallery Item 2 -->
+        <div
+          class="group relative rounded-2xl overflow-hidden shadow-lg aspect-[4/3] bg-brand-purple/5 border border-slate-100 reveal-on-scroll"
+          style="transition-delay: 0.1s">
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-brand-purple to-brand-teal/20 opacity-0 group-hover:opacity-90 transition-opacity duration-300 z-10 flex flex-col justify-end p-6">
+            <span class="text-brand-coral font-tagline text-[10px] font-bold tracking-widest block mb-1">OUTREACH</span>
+            <h4 class="text-white font-heading font-bold text-lg uppercase">Community Water Project</h4>
+            <p class="text-slate-200 text-xs mt-1">Direct community investments to guarantee basic sanitary support.</p>
+          </div>
+          <div
+            class="absolute inset-0 flex items-center justify-center bg-gradient-to-tr from-brand-teal/10 to-brand-purple/5">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="w-24 h-24 text-brand-teal/20">
+              <path d="M50,15 C50,15 25,45 25,60 C25,73.8 36.2,85 50,85 C63.8,85 75,73.8 75,60 C75,45 50,15 50,15 Z"
+                fill="currentColor" />
+              <path d="M50,30 C50,30 35,50 35,60 C35,68 41.7,75 50,75 C58.3,75 65,68 65,60 C65,50 50,30 50,30 Z"
+                fill="#FFFFFF" opacity="0.3" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Gallery Item 3 -->
+        <div
+          class="group relative rounded-2xl overflow-hidden shadow-lg aspect-[4/3] bg-brand-purple/5 border border-slate-100 reveal-on-scroll"
+          style="transition-delay: 0.2s">
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-brand-purple to-brand-teal/20 opacity-0 group-hover:opacity-90 transition-opacity duration-300 z-10 flex flex-col justify-end p-6">
+            <span
+              class="text-brand-coral font-tagline text-[10px] font-bold tracking-widest block mb-1">MENTORSHIP</span>
+            <h4 class="text-white font-heading font-bold text-lg uppercase">Annual Leadership Summit</h4>
+            <p class="text-slate-200 text-xs mt-1">Connecting young women to senior corporate mentors.</p>
+          </div>
+          <div
+            class="absolute inset-0 flex items-center justify-center bg-gradient-to-tr from-brand-purple/10 to-brand-coral/5">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="w-24 h-24 text-brand-purple/20">
+              <circle cx="35" cy="40" r="12" fill="currentColor" />
+              <circle cx="65" cy="45" r="10" fill="currentColor" opacity="0.7" />
+              <path d="M15,80 C15,65 25,58 35,58 C45,58 55,65 55,80 Z" fill="currentColor" />
+              <path d="M50,80 C50,68 58,62 65,62 C72,62 80,68 80,80 Z" fill="currentColor" opacity="0.7" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Gallery Item 4 -->
+        <div
+          class="group relative rounded-2xl overflow-hidden shadow-lg aspect-[4/3] bg-brand-purple/5 border border-slate-100 reveal-on-scroll">
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-brand-purple to-brand-teal/20 opacity-0 group-hover:opacity-90 transition-opacity duration-300 z-10 flex flex-col justify-end p-6">
+            <span
+              class="text-brand-coral font-tagline text-[10px] font-bold tracking-widest block mb-1">ACADEMICS</span>
+            <h4 class="text-white font-heading font-bold text-lg uppercase">Primary Scholar Cohort</h4>
+            <p class="text-slate-200 text-xs mt-1">Girls receiving structured, full academic sponsorships.</p>
+          </div>
+          <div
+            class="absolute inset-0 flex items-center justify-center bg-gradient-to-tr from-brand-coral/10 to-brand-teal/5">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="w-24 h-24 text-brand-coral/20">
+              <path d="M50,20 L80,35 L50,50 L20,35 Z" fill="currentColor" />
+              <path d="M30,45 L30,70 C30,75 38,80 50,80 C62,80 70,75 70,70 L70,45" fill="none" stroke="currentColor"
+                stroke-width="6" />
+              <line x1="80" y1="35" x2="80" y2="65" stroke="currentColor" stroke-width="4" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Gallery Item 5 -->
+        <div
+          class="group relative rounded-2xl overflow-hidden shadow-lg aspect-[4/3] bg-brand-purple/5 border border-slate-100 reveal-on-scroll"
+          style="transition-delay: 0.1s">
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-brand-purple to-brand-teal/20 opacity-0 group-hover:opacity-90 transition-opacity duration-300 z-10 flex flex-col justify-end p-6">
+            <span
+              class="text-brand-coral font-tagline text-[10px] font-bold tracking-widest block mb-1">VOCATIONAL</span>
+            <h4 class="text-white font-heading font-bold text-lg uppercase">Micro-Enterprise Academy</h4>
+            <p class="text-slate-200 text-xs mt-1">Empowering women with sewing, craftsmanship, and local trade tools.
+            </p>
+          </div>
+          <div
+            class="absolute inset-0 flex items-center justify-center bg-gradient-to-tr from-brand-teal/10 to-brand-purple/5">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="w-24 h-24 text-brand-teal/20">
+              <circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="6" />
+              <circle cx="50" cy="50" r="20" fill="none" stroke="currentColor" stroke-width="4"
+                stroke-dasharray="8 4" />
+              <path d="M50,10 L50,90 M10,50 L90,50" stroke="currentColor" stroke-width="2" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Gallery Item 6 -->
+        <div
+          class="group relative rounded-2xl overflow-hidden shadow-lg aspect-[4/3] bg-brand-purple/5 border border-slate-100 reveal-on-scroll"
+          style="transition-delay: 0.2s">
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-brand-purple to-brand-teal/20 opacity-0 group-hover:opacity-90 transition-opacity duration-300 z-10 flex flex-col justify-end p-6">
+            <span class="text-brand-coral font-tagline text-[10px] font-bold tracking-widest block mb-1">HEALTH &
+              ADVOCACY</span>
+            <h4 class="text-white font-heading font-bold text-lg uppercase">Maternal Health Seminar</h4>
+            <p class="text-slate-200 text-xs mt-1">Interactive community-led workshops on female healthcare & support.
+            </p>
+          </div>
+          <div
+            class="absolute inset-0 flex items-center justify-center bg-gradient-to-tr from-brand-purple/10 to-brand-coral/5">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="w-24 h-24 text-brand-purple/20">
+              <path d="M50,30 C65,15 85,35 50,75 C15,35 35,15 50,30 Z" fill="currentColor" />
+            </svg>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Impact Section -->
+  <section id="impact" class="py-24 bg-brand-purple text-white relative overflow-hidden">
+    <!-- Grid decorative background -->
+    <div
+      class="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:4rem_4rem]">
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-6 z-10">
+
+      <!-- Title block -->
+      <div class="text-center mb-16 reveal-on-scroll">
+        <span class="font-tagline text-xs font-bold text-brand-coral tracking-[0.2em] block mb-2">OUR STRENGTH IN
+          NUMBERS</span>
+        <h2 class="text-3xl md:text-4xl font-extrabold uppercase tracking-tight">Our Tangible Impact</h2>
+        <div class="brand-divider"></div>
+        <p class="text-slate-300 max-w-xl mx-auto mt-4 text-sm md:text-base">
+          Creating permanent, structural change by actively changing lives one step at a time.
+        </p>
+      </div>
+
+      <!-- Dynamic Counter Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+
+        <!-- Counter 1 -->
+        <div
+          class="p-8 bg-white/5 border border-white/10 rounded-2xl text-center glass-panel shadow-sm hover:scale-[1.03] transition-transform duration-300 reveal-on-scroll">
+          <div class="text-5xl font-heading font-extrabold text-brand-coral mb-2">
+            {{ girlsSponsored() }}+
+          </div>
+          <h3 class="text-slate-200 font-heading font-bold text-sm tracking-widest uppercase">Girls Sponsored</h3>
+          <p class="text-slate-400 text-xs mt-2">Comprehensive academic tuition, learning resources, and material
+            support.</p>
+        </div>
+
+        <!-- Counter 2 -->
+        <div
+          class="p-8 bg-white/5 border border-white/10 rounded-2xl text-center glass-panel shadow-sm hover:scale-[1.03] transition-transform duration-300 reveal-on-scroll"
+          style="transition-delay: 0.1s">
+          <div class="text-5xl font-heading font-extrabold text-brand-teal mb-2">
+            {{ skillsWorkshops() }}+
+          </div>
+          <h3 class="text-slate-200 font-heading font-bold text-sm tracking-widest uppercase">Skills Workshops</h3>
+          <p class="text-slate-400 text-xs mt-2">Intense vocational, leadership, and digital masterclasses launched.</p>
+        </div>
+
+        <!-- Counter 3 -->
+        <div
+          class="p-8 bg-white/5 border border-white/10 rounded-2xl text-center glass-panel shadow-sm hover:scale-[1.03] transition-transform duration-300 reveal-on-scroll"
+          style="transition-delay: 0.2s">
+          <div class="text-5xl font-heading font-extrabold text-white mb-2">
+            {{ mentorshipPairs() }}+
+          </div>
+          <h3 class="text-slate-200 font-heading font-bold text-sm tracking-widest uppercase">Mentorship Pairs</h3>
+          <p class="text-slate-400 text-xs mt-2">Active direct mentoring relations built with established professionals.
+          </p>
+        </div>
+
+        <!-- Counter 4 -->
+        <div
+          class="p-8 bg-white/5 border border-white/10 rounded-2xl text-center glass-panel shadow-sm hover:scale-[1.03] transition-transform duration-300 reveal-on-scroll"
+          style="transition-delay: 0.3s">
+          <div class="text-5xl font-heading font-extrabold text-brand-coral mb-2">
+            {{ livesTouchedCount() === 1000 ? '1,000s' : livesTouchedCount() }}
+          </div>
+          <h3 class="text-slate-200 font-heading font-bold text-sm tracking-widest uppercase">Lives Touched</h3>
+          <p class="text-slate-400 text-xs mt-2">Beneficiaries across local health outreaches, community tap assets, and
+            seminars.</p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Sponsors Section -->
+  <section id="sponsors" class="py-24 bg-slate-50 relative">
+    <div class="max-w-7xl mx-auto px-6">
+
+      <!-- Title block -->
+      <div class="text-center mb-16 reveal-on-scroll">
+        <span class="font-tagline text-xs font-bold text-brand-teal tracking-[0.2em] block mb-2">SUPPORTING
+          ADVOCATES</span>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-brand-purple uppercase tracking-tight">Our Sponsors</h2>
+        <div class="brand-divider"></div>
+        <p class="text-slate-500 max-w-xl mx-auto mt-4 text-sm md:text-base">
+          Our community work is made possible through direct contributions from supportive advocates.
+        </p>
+      </div>
+
+      <!-- Featured Testimonial Sponsor -->
+      <div
+        class="max-w-4xl mx-auto bg-white rounded-3xl p-8 md:p-12 shadow-xl border border-slate-100 mb-16 reveal-on-scroll">
+        <div class="flex flex-col items-center text-center">
+          <div
+            class="relative w-32 h-32 rounded-full shadow-lg mb-6 overflow-hidden bg-brand-purple/5 flex items-center justify-center border-4 border-white ring-4 ring-brand-purple/10">
+            <!-- Sponsor Portrait Representation Icon -->
+            <div class="w-full h-full bg-cover bg-center" style="background-image: url('/images/muaz.jpeg');">
+            </div>
+          </div>
+
+          <h3 class="text-2xl font-extrabold text-brand-purple mb-1">Muaz Ahmad</h3>
+          <span class="font-tagline text-[10px] tracking-wider font-bold text-brand-coral block mb-6">MAJOR
+            BENEFACTOR</span>
+
+          <!-- Elegant blockquote with quote indicator -->
+          <div class="relative px-6 md:px-12">
+            <span class="absolute left-0 top-0 text-7xl font-serif text-brand-purple/10 leading-none">“</span>
+            <div
+              class="text-slate-600 font-subheading italic text-base md:text-lg leading-relaxed text-justify space-y-4 relative z-10">
+              <p>
+                "Gender equality is the bedrock of a just and prosperous world. I've witnessed firsthand the barriers
+                women face, and this gift is my investment in breaking them down. I want my support to be a
+                catalyst — enabling this organization to expand its reach and ensure the rights and dignity of every
+                woman are honoured."
+              </p>
+            </div>
+            <span class="absolute right-0 bottom-0 text-7xl font-serif text-brand-purple/10 leading-none">”</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Secondary Sponsors -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 text-center justify-items-center max-w-xl mx-auto">
+
+        <!-- Sponsor 2 -->
+        <div
+          class="bg-white p-6 rounded-2xl border border-slate-100 shadow-md w-full flex flex-col items-center reveal-on-scroll">
+          <div
+            class="w-20 h-20 rounded-full bg-brand-teal/5 flex items-center justify-center mb-4 ring-4 ring-brand-teal/5 shadow-inner">
+            <div class="w-full h-full bg-cover bg-center rounded-full"
+              style="background-image: url('/images/adeeb.jpg');">
+            </div>
+          </div>
+          <h4 class="font-heading font-bold text-slate-800 uppercase text-sm tracking-wider">Adeeb Khan</h4>
+          <span class="text-xs text-slate-400 font-medium mt-1">Supporting Advocate</span>
+        </div>
+
+        <!-- Sponsor 3 -->
+        <div
+          class="bg-white p-6 rounded-2xl border border-slate-100 shadow-md w-full flex flex-col items-center reveal-on-scroll"
+          style="transition-delay: 0.1s">
+          <div
+            class="w-20 h-20 rounded-full bg-brand-teal/5 flex items-center justify-center mb-4 ring-4 ring-brand-teal/5 shadow-inner">
+            <div class="w-full h-full bg-cover bg-center rounded-full"
+              style="background-image: url('/images/abdullah.jpg');">
+            </div>
+          </div>
+          <h4 class="font-heading font-bold text-slate-800 uppercase text-sm tracking-wider">Abdullah Ahmad</h4>
+          <span class="text-xs text-slate-400 font-medium mt-1">Supporting Advocate</span>
+        </div>
+
+        <!-- Sponsor  -->
+        <div
+          class="bg-white p-6 rounded-2xl border border-slate-100 shadow-md w-full flex flex-col items-center reveal-on-scroll"
+          style="transition-delay: 0.1s">
+          <div
+            class="w-20 h-20 rounded-full bg-brand-teal/5 flex items-center justify-center mb-4 ring-4 ring-brand-teal/5 shadow-inner">
+            <div class="w-full h-full bg-cover bg-center rounded-full"
+              style="background-image: url('/images/atta.jpeg');">
+            </div>
+          </div>
+          <h4 class="font-heading font-bold text-slate-800 uppercase text-sm tracking-wider">Atta Rahman</h4>
+          <span class="text-xs text-slate-400 font-medium mt-1">Supporting Advocate</span>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section id="team" class="py-24 bg-white relative">
+    <div class="max-w-7xl mx-auto px-6">
+
+      <!-- Title block -->
+      <div class="text-center mb-16 reveal-on-scroll">
+        <span class="font-tagline text-xs font-bold text-brand-coral tracking-[0.2em] block mb-2">LEADERSHIP
+          VISION</span>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-brand-purple uppercase tracking-tight">Meet Our Founders
+        </h2>
+        <div class="brand-divider"></div>
+        <p class="text-slate-500 max-w-xl mx-auto mt-4 text-sm md:text-base">
+          The passionate healthcare and social advocates driving our structural support mission forward.
+        </p>
+      </div>
+
+      <!-- Founder Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-4xl mx-auto">
+
+        <!-- Founder 1 -->
+        <div
+          class="bg-slate-50 p-8 rounded-3xl border border-slate-100 shadow-md flex flex-col items-center text-center hover:border-brand-purple/20 transition-colors duration-300 reveal-on-scroll">
+          <div
+            class="relative w-40 h-40 rounded-full shadow-lg mb-6 overflow-hidden bg-brand-purple/5 flex items-center justify-center border-4 border-white ring-4 ring-brand-purple/5">
+            <div class="w-full h-full bg-cover bg-center rounded-full"
+              style="background-image: url('/images/asma.jpg');">
+            </div>
+          </div>
+          <h3 class="text-2xl font-extrabold text-brand-purple mb-1">Asma Irshad</h3>
+          <span class="font-tagline text-[10px] tracking-widest font-bold text-brand-coral block mb-4">FOUNDER</span>
+
+          <!-- Structured list of academic credentials -->
+          <div class="flex flex-wrap justify-center gap-2 mt-2">
+            <span
+              class="px-3 py-1 rounded-full bg-brand-purple/5 text-brand-purple font-semibold text-[10px] uppercase tracking-wide border border-brand-purple/10">MBBS
+              (ABU- Zaria)</span>
+            <span
+              class="px-3 py-1 rounded-full bg-brand-purple/5 text-brand-purple font-semibold text-[10px] uppercase tracking-wide border border-brand-purple/10">MDRMS
+              (ABU- Zaria)</span>
+            <span
+              class="px-3 py-1 rounded-full bg-brand-purple/5 text-brand-purple font-semibold text-[10px] uppercase tracking-wide border border-brand-purple/10">MSc.
+              Global Maternal Health (London)</span>
+            <span
+              class="px-3 py-1 rounded-full bg-brand-purple/5 text-brand-purple font-semibold text-[10px] uppercase tracking-wide border border-brand-purple/10">FMCOG
+              (Nig)</span>
+            <span
+              class="px-3 py-1 rounded-full bg-brand-purple/5 text-brand-purple font-semibold text-[10px] uppercase tracking-wide border border-brand-purple/10">MRCOG
+              (UK)</span>
+          </div>
+        </div>
+
+        <!-- Founder 2 -->
+        <div
+          class="bg-slate-50 p-8 rounded-3xl border border-slate-100 shadow-md flex flex-col items-center text-center hover:border-brand-teal/20 transition-colors duration-300 reveal-on-scroll"
+          style="transition-delay: 0.1s">
+          <div
+            class="relative w-40 h-40 rounded-full shadow-lg mb-6 overflow-hidden bg-brand-teal/5 flex items-center justify-center border-4 border-white ring-4 ring-brand-teal/5">
+            <div class="w-full h-full bg-cover bg-center rounded-full"
+              style="background-image: url('/images/aliyu.jpg');">
+            </div>
+          </div>
+          <h3 class="text-2xl font-extrabold text-brand-teal mb-1">Aliyu Sokomba</h3>
+          <span class="font-tagline text-[10px] tracking-widest font-bold text-brand-coral block mb-4">CO-FOUNDER</span>
+
+          <div class="flex flex-wrap justify-center gap-2 mt-2">
+            <span
+              class="px-3 py-1 rounded-full bg-brand-teal/5 text-brand-teal font-semibold text-[10px] uppercase tracking-wide border border-brand-teal/10">MBBS
+              (ABU-Zaria)</span>
+            <span
+              class="px-3 py-1 rounded-full bg-brand-teal/5 text-brand-teal font-semibold text-[10px] uppercase tracking-wide border border-brand-teal/10">MPH
+              (ABU-Zaria)</span>
+            <span
+              class="px-3 py-1 rounded-full bg-brand-teal/5 text-brand-teal font-semibold text-[10px] uppercase tracking-wide border border-brand-teal/10">MIAD
+              (ABU-Zaria)</span>
+            <span
+              class="px-3 py-1 rounded-full bg-brand-teal/5 text-brand-teal font-semibold text-[10px] uppercase tracking-wide border border-brand-teal/10">MDRMDS
+              (ABU-Zaria)</span>
+            <span
+              class="px-3 py-1 rounded-full bg-brand-teal/5 text-brand-teal font-semibold text-[10px] uppercase tracking-wide border border-brand-teal/10">MSc.
+              Repr. & Sexual Health Res. (LSHTM)</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════
+       Donate Section
+       ═══════════════════════════════════════════════════════════════════ -->
+  <section id="donate" class="py-24 bg-white relative">
+    <div class="max-w-7xl mx-auto px-6">
+
+      <!-- Title block -->
+      <div class="text-center mb-14 reveal-on-scroll">
+        <span class="font-tagline text-xs font-bold text-brand-coral tracking-[0.2em] block mb-2">GIVE TODAY</span>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-brand-purple uppercase tracking-tight">Make a Donation</h2>
+        <div class="brand-divider"></div>
+        <p class="text-slate-500 max-w-xl mx-auto mt-4 text-sm md:text-base">
+          Your generosity directly funds scholarships, skills training, and community health programs for women and
+          girls.
+        </p>
+      </div>
+
+      <!-- Donate Component -->
+      <div class="max-w-6xl mx-auto reveal-on-scroll">
+        <app-donate></app-donate>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Contact & Donation Section -->
+  <section id="contact" class="py-24 bg-slate-50 relative border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-6">
+
+      <!-- Title block -->
+      <div class="text-center mb-16 reveal-on-scroll">
+        <span class="font-tagline text-xs font-bold text-brand-coral tracking-[0.2em] block mb-2">TAKE ACTION</span>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-brand-purple uppercase tracking-tight">Get Involved Today
+        </h2>
+        <div class="brand-divider"></div>
+        <p class="text-slate-500 max-w-xl mx-auto mt-4 text-sm md:text-base">
+          Send us a message or participate directly through direct financial support for scholarships.
+        </p>
+      </div>
+
+      <div
+        class="bg-white rounded-3xl shadow-xl p-8 md:p-12 max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 border border-slate-100 reveal-on-scroll">
+
+        <!-- Form Side -->
+        <div class="lg:col-span-7">
+          <h3 class="text-2xl font-extrabold text-slate-800 mb-6 uppercase tracking-tight">Send Us a Message</h3>
+          <form action="https://formspree.io/f/mgoqwgeb" method="POST" class="space-y-6">
+            <div>
+              <label for="name" class="block text-slate-700 font-semibold text-xs uppercase tracking-wider mb-2">Full
+                Name</label>
+              <input type="text" id="name" name="name"
+                class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-coral/20 focus:border-brand-coral transition-colors duration-200"
+                required placeholder="Your Name">
+            </div>
+            <div>
+              <label for="email" class="block text-slate-700 font-semibold text-xs uppercase tracking-wider mb-2">Email
+                Address</label>
+              <input type="email" id="email" name="email"
+                class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-coral/20 focus:border-brand-coral transition-colors duration-200"
+                required placeholder="you@domain.com">
+            </div>
+            <div>
+              <label for="message"
+                class="block text-slate-700 font-semibold text-xs uppercase tracking-wider mb-2">Message</label>
+              <textarea id="message" name="message" rows="4"
+                class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-coral/20 focus:border-brand-coral transition-colors duration-200"
+                required placeholder="How would you like to collaborate?"></textarea>
+            </div>
+            <button type="submit" class="btn-primary w-full py-4 text-base tracking-widest font-bold">
+              Send Message
+            </button>
+          </form>
+        </div>
+
+        <!-- Donation Side → Links to the dedicated Donate section -->
+        <div class="lg:col-span-5 lg:border-l lg:border-slate-100 lg:pl-12 flex flex-col justify-between">
+          <div>
+            <h3 class="text-2xl font-extrabold text-slate-800 mb-4 uppercase tracking-tight">Support Our Cause</h3>
+            <p class="text-slate-500 text-sm leading-relaxed mb-6">
+              Your contributions directly fund scholarships, vocational tools, and community health projects.
+              Every naira makes a lasting difference.
+            </p>
+
+            <!-- CTA to the full donate section -->
+            <a (click)="scrollTo('donate', $event)" href="#donate"
+              class="flex items-center justify-center gap-3 w-full py-4 px-6 rounded-xl text-white font-heading font-bold text-sm uppercase tracking-widest transition-all duration-300 mb-5"
+              style="background: linear-gradient(135deg, #DE4F4F, #c43c3c); box-shadow: 0 6px 20px rgba(222,79,79,0.3);">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+              </svg>
+              Donate with Card / USSD
+            </a>
+
+            <!-- Divider -->
+            <div class="relative flex items-center gap-4 mb-5">
+              <div class="flex-1 h-px bg-slate-200"></div>
+              <span class="text-xs text-slate-400 font-medium uppercase tracking-wider">or transfer directly</span>
+              <div class="flex-1 h-px bg-slate-200"></div>
+            </div>
+
+            <!-- Compact bank details -->
+            <div class="bg-slate-50 p-5 rounded-xl border border-slate-100 shadow-sm relative overflow-hidden">
+              <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-brand-coral rounded-l-xl"></div>
+              <div class="space-y-3 text-sm">
+                <div>
+                  <span class="block text-[10px] text-slate-400 uppercase tracking-widest mb-0.5">Account Name</span>
+                  <span class="text-slate-800 font-semibold font-heading uppercase text-xs">SHE-Pioneers
+                    Foundation</span>
+                </div>
+                <div>
+                  <span class="block text-[10px] text-slate-400 uppercase tracking-widest mb-0.5">Account Number</span>
+                  <span class="text-brand-purple font-heading font-extrabold text-lg tracking-wider">1310861990</span>
+                </div>
+                <div>
+                  <span class="block text-[10px] text-slate-400 uppercase tracking-widest mb-0.5">Bank</span>
+                  <span class="text-slate-800 font-semibold uppercase text-xs">Zenith Bank Plc</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tip note -->
+          <div
+            class="mt-6 p-4 bg-brand-purple/5 rounded-xl border border-brand-purple/10 text-xs text-brand-purple flex items-start gap-3">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-brand-purple flex-shrink-0 mt-0.5" fill="none"
+              viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <p class="leading-relaxed">After a bank transfer, please use the contact form below so we can confirm
+              receipt and send your official acknowledgement.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
 </main>
 
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
-<!-- * * * * * * * * * * * The content above * * * * * * * * * * * * -->
-<!-- * * * * * * * * * * is only a placeholder * * * * * * * * * * * -->
-<!-- * * * * * * * * * * and can be replaced.  * * * * * * * * * * * -->
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
-<!-- * * * * * * * * * * End of Placeholder  * * * * * * * * * * * * -->
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+<!-- Footer -->
+<footer class="bg-brand-purple text-white relative border-t border-slate-800/80">
+  <div class="max-w-7xl mx-auto px-6 py-16">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
 
+      <!-- Brand column -->
+      <div class="space-y-4">
+        <a (click)="scrollTo('home', $event)" href="#" class="inline-flex items-center gap-3">
+          <div class="w-8 h-8 flex items-center justify-center bg-white rounded-full">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="w-5 h-5">
+              <path d="M45,25 C30,30 25,45 35,60 C38,65 32,75 25,70 C40,90 60,85 70,75 C80,65 85,45 75,35 Z"
+                fill="#DE4F4F" />
+            </svg>
+          </div>
+          <div>
+            <span class="block font-heading font-extrabold text-sm tracking-wider">SHE-PIONEERS</span>
+            <span class="block font-tagline text-[8px] text-brand-coral font-bold tracking-[0.2em] mt-0.5">SEE HER
+              EXCEL</span>
+          </div>
+        </a>
+        <p class="text-slate-400 text-xs leading-relaxed max-w-xs">
+          A dedicated structural support and leadership development foundation empowering adolescent girls and women
+          across our communities.
+        </p>
+      </div>
 
-<router-outlet />
+      <!-- Links column -->
+      <div>
+        <h4 class="font-heading font-bold text-xs uppercase tracking-widest text-slate-300 mb-6">Quick Links</h4>
+        <ul class="space-y-3 text-xs text-slate-400">
+          <li><a (click)="scrollTo('about', $event)" href="#about"
+              class="hover:text-brand-coral transition-colors">About Us</a></li>
+          <li><a (click)="scrollTo('programs', $event)" href="#programs"
+              class="hover:text-brand-coral transition-colors">Our Programs</a></li>
+          <li><a (click)="scrollTo('gallery', $event)" href="#gallery"
+              class="hover:text-brand-coral transition-colors">Gallery</a></li>
+          <li><a (click)="scrollTo('impact', $event)" href="#impact"
+              class="hover:text-brand-coral transition-colors">Our Impact</a></li>
+        </ul>
+      </div>
+
+      <!-- Follow Us column -->
+      <div>
+        <h4 class="font-heading font-bold text-xs uppercase tracking-widest text-slate-300 mb-6">Follow Us</h4>
+        <div class="flex gap-4">
+          <a href="#" aria-label="Follow us on Twitter"
+            class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-slate-400 hover:bg-brand-coral hover:text-white transition-all duration-300">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+            </svg>
+          </a>
+          <a href="#" aria-label="Follow us on Facebook"
+            class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-slate-400 hover:bg-brand-coral hover:text-white transition-all duration-300">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" />
+            </svg>
+          </a>
+          <a href="#" aria-label="Follow us on Instagram"
+            class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-slate-400 hover:bg-brand-coral hover:text-white transition-all duration-300">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Contact Info column -->
+      <div>
+        <h4 class="font-heading font-bold text-xs uppercase tracking-widest text-slate-300 mb-6">Contact Info</h4>
+        <ul class="space-y-3 text-xs text-slate-400">
+          <li class="flex items-start gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-brand-coral flex-shrink-0 mt-0.5" fill="none"
+              viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <span>House 1, Stephen Keshi Street, Gwarinpa, Abuja</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-brand-coral flex-shrink-0 mt-0.5" fill="none"
+              viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            <a href="mailto:info@shepioneers.org" class="hover:text-brand-coral">info&#64;shepioneers.org</a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Copyright -->
+    <div
+      class="border-t border-slate-800/80 mt-12 pt-8 text-center text-slate-500 text-[11px] font-medium tracking-wide">
+      <p>&copy; 2026 SHE-Pioneers Foundation. All Rights Reserved. Designed by Antigravity.</p>
+    </div>
+  </div>
+</footer>

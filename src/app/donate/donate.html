@@ -1,0 +1,290 @@
+<!-- ═══════════════════════════════════════════════════════════════════════
+     Donate Component — SHE-Pioneers Foundation
+     Paystack Online Donation + Bank Transfer details
+     ═══════════════════════════════════════════════════════════════════════ -->
+
+<!-- ══ SUCCESS STATE ══════════════════════════════════════════════════════ -->
+@if (successRef()) {
+  <div class="success-card bg-white rounded-3xl shadow-xl border border-slate-100 p-10 flex flex-col items-center text-center max-w-lg mx-auto">
+
+    <!-- Animated check ring -->
+    <div class="success-icon-ring">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+    </div>
+
+    <span class="font-tagline text-xs font-bold text-emerald-500 tracking-[0.2em] mb-2">DONATION RECEIVED</span>
+    <h3 class="text-2xl font-extrabold text-brand-purple mb-3 uppercase tracking-tight">
+      Thank You, {{ donorName() }}!
+    </h3>
+    <p class="text-slate-500 text-sm leading-relaxed mb-2">
+      Your generous donation of <strong class="text-brand-purple">{{ formattedAmount }}</strong> has been received. 
+      You are helping transform lives and create a more equitable world for women and girls.
+    </p>
+    <p class="text-slate-400 text-xs mb-6">
+      Transaction Reference: <span class="font-mono font-semibold text-slate-600">{{ successRef() }}</span>
+    </p>
+
+    <!-- Divider -->
+    <div class="brand-divider mb-6"></div>
+
+    <p class="text-slate-500 text-xs leading-relaxed max-w-sm mb-8">
+      A receipt confirmation will be sent to <strong class="text-brand-purple">{{ donorEmail() }}</strong>. 
+      You may also reach us at 
+      <a href="mailto:info@shepioneers.org" class="text-brand-teal hover:underline">info&#64;shepioneers.org</a> 
+      for any queries.
+    </p>
+
+    <button (click)="resetForm()" class="btn-primary px-8 py-3 text-sm">
+      Make Another Donation
+    </button>
+  </div>
+
+} @else {
+<!-- ══ MAIN DONATION FORM ══════════════════════════════════════════════════ -->
+
+  <!-- ── Hero Banner ─────────────────────────────────────────────────────── -->
+  <div class="relative bg-brand-purple rounded-3xl overflow-hidden mb-10 p-8 md:p-12 text-white shadow-xl">
+    <!-- Background blobs -->
+    <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-brand-coral/20 blur-3xl pointer-events-none"></div>
+    <div class="absolute -left-8 -bottom-10 w-52 h-52 rounded-full bg-brand-teal/20 blur-3xl pointer-events-none"></div>
+
+    <div class="relative z-10">
+      <span class="font-tagline text-[10px] font-bold text-brand-coral tracking-[0.25em] mb-3 block">SUPPORT OUR MISSION</span>
+      <h2 class="text-2xl md:text-3xl font-extrabold uppercase tracking-tight leading-tight mb-3">
+        Power a Girl's Future Today
+      </h2>
+      <p class="text-slate-300 text-sm leading-relaxed max-w-md">
+        Every contribution funds scholarships, vocational training, and health infrastructure that directly transforms lives across our communities.
+      </p>
+    </div>
+
+    <!-- Impact Strip -->
+    <div class="impact-strip mt-8 relative z-10">
+      <div class="impact-strip-item">
+        <div class="text-2xl font-extrabold text-brand-coral font-heading mb-0.5">50+</div>
+        <div class="text-[10px] font-bold text-slate-300 uppercase tracking-wider font-tagline">Girls Sponsored</div>
+      </div>
+      <div class="impact-strip-item">
+        <div class="text-2xl font-extrabold text-brand-teal font-heading mb-0.5">30+</div>
+        <div class="text-[10px] font-bold text-slate-300 uppercase tracking-wider font-tagline">Workshops Run</div>
+      </div>
+      <div class="impact-strip-item">
+        <div class="text-2xl font-extrabold text-white font-heading mb-0.5">1,000s</div>
+        <div class="text-[10px] font-bold text-slate-300 uppercase tracking-wider font-tagline">Lives Touched</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Two-Column Layout ─────────────────────────────────────────────── -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+
+    <!-- ── LEFT: Online Payment (Paystack) ──────────────────────────────── -->
+    <div class="lg:col-span-7">
+      <div class="bg-white rounded-2xl shadow-md border border-slate-100 p-8">
+
+        <!-- Section Title -->
+        <div class="flex items-center justify-between mb-6">
+          <h3 class="text-xl font-extrabold text-slate-800 uppercase tracking-tight">Donate Online</h3>
+          <!-- Paystack secure badge -->
+          <span class="paystack-badge">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+            Secured by Paystack
+          </span>
+        </div>
+
+        <!-- ── Step 1: Choose Amount ─────────────────────────────────── -->
+        <div class="mb-6">
+          <label class="donate-label">1. Choose Amount</label>
+
+          <!-- Preset Pills -->
+          <div class="flex flex-wrap gap-3 mb-4">
+            @for (preset of presets; track preset.value) {
+              <button
+                type="button"
+                id="preset-{{ preset.value }}"
+                class="amount-pill"
+                [class.active]="!isCustom() && selectedPreset() === preset.value"
+                (click)="selectPreset(preset.value)">
+                {{ preset.label }}
+              </button>
+            }
+            <!-- Custom pill -->
+            <button
+              type="button"
+              id="preset-custom"
+              class="amount-pill custom-pill"
+              [class.active]="isCustom()"
+              (click)="activateCustom()">
+              Custom
+            </button>
+          </div>
+
+          <!-- Custom amount input (shown when isCustom) -->
+          @if (isCustom()) {
+            <div class="custom-amount-wrapper">
+              <span class="custom-amount-prefix">₦</span>
+              <input
+                type="number"
+                id="custom-amount"
+                class="custom-amount-input"
+                placeholder="Enter amount (min ₦100)"
+                [ngModel]="customAmountInput()"
+                (ngModelChange)="customAmountInput.set($event)"
+                min="100"
+                step="100" />
+            </div>
+          }
+        </div>
+
+        <!-- ── Step 2: Your Details ───────────────────────────────────── -->
+        <div class="mb-6 space-y-4">
+          <label class="donate-label">2. Your Details</label>
+
+          <!-- Name field -->
+          <div>
+            <label for="donor-name" class="donate-label">Full Name</label>
+            <input
+              type="text"
+              id="donor-name"
+              class="donate-input"
+              placeholder="e.g. Fatima Al-Hassan"
+              [ngModel]="donorName()"
+              (ngModelChange)="donorName.set($event)" />
+          </div>
+
+          <!-- Email field -->
+          <div>
+            <label for="donor-email" class="donate-label">Email Address</label>
+            <input
+              type="email"
+              id="donor-email"
+              class="donate-input"
+              placeholder="your@email.com"
+              [ngModel]="donorEmail()"
+              (ngModelChange)="donorEmail.set($event)" />
+            <p class="text-[10px] text-slate-400 mt-1.5">Your receipt and confirmation will be sent here.</p>
+          </div>
+        </div>
+
+        <!-- ── Error Banner ────────────────────────────────────────────── -->
+        @if (errorMessage()) {
+          <div class="error-banner flex items-start gap-3 p-4 bg-red-50 border border-red-200 rounded-xl mb-5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-red-500 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+            <p class="text-red-600 text-sm font-medium">{{ errorMessage() }}</p>
+          </div>
+        }
+
+        <!-- ── Step 3: Donate Button ────────────────────────────────────── -->
+        <div>
+          <label class="donate-label mb-3">3. Confirm &amp; Pay</label>
+          <button
+            type="button"
+            id="btn-donate-now"
+            class="btn-donate"
+            [disabled]="isProcessing()"
+            (click)="payWithPaystack()">
+            @if (isProcessing()) {
+              <span class="spinner"></span>
+              <span>Processing...</span>
+            } @else {
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+              </svg>
+              <span>Donate {{ formattedAmount }} Now</span>
+            }
+          </button>
+
+          <!-- Payment methods note -->
+          <p class="text-[11px] text-slate-400 text-center mt-3 leading-relaxed">
+            Pay securely via <strong>Card</strong>, <strong>Bank Transfer</strong>, or <strong>USSD</strong>. 
+            Powered by <span class="font-semibold text-slate-500">Paystack</span>.
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── RIGHT: Bank Transfer Details ─────────────────────────────────── -->
+    <div class="lg:col-span-5 flex flex-col gap-6">
+
+      <!-- Bank transfer box -->
+      <div class="bg-white rounded-2xl shadow-md border border-slate-100 p-8">
+        <h3 class="text-xl font-extrabold text-slate-800 uppercase tracking-tight mb-5">Bank Transfer</h3>
+        <p class="text-slate-500 text-sm leading-relaxed mb-6">
+          Prefer a direct bank transfer? Use the details below. Please contact us after transfer so we can acknowledge your gift.
+        </p>
+
+        <!-- Account Details Card -->
+        <div class="bg-slate-50 p-6 rounded-xl border border-slate-100 shadow-sm relative overflow-hidden">
+          <!-- Accent bar -->
+          <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-brand-coral rounded-l-xl"></div>
+
+          <div class="flex items-center gap-2 text-brand-purple font-heading font-bold uppercase tracking-wider text-xs mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+            </svg>
+            <span>Direct Bank Transfer</span>
+          </div>
+
+          <div class="space-y-4 text-sm">
+            <div>
+              <span class="block text-[10px] text-slate-400 uppercase tracking-widest leading-none mb-1">Account Name</span>
+              <span class="text-slate-800 font-semibold font-heading uppercase text-xs">SHE-Pioneers Foundation</span>
+            </div>
+            <div>
+              <span class="block text-[10px] text-slate-400 uppercase tracking-widest leading-none mb-1">Account Number</span>
+              <span class="text-brand-purple font-heading font-extrabold text-xl tracking-wider">1310861990</span>
+            </div>
+            <div>
+              <span class="block text-[10px] text-slate-400 uppercase tracking-widest leading-none mb-1">Bank Name</span>
+              <span class="text-slate-800 font-semibold uppercase text-xs">Zenith Bank Plc</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Info tip -->
+      <div class="p-5 bg-brand-purple/5 rounded-xl border border-brand-purple/10 flex items-start gap-3">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-brand-purple flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <p class="text-brand-purple text-xs leading-relaxed">
+          After your bank transfer, please send us a message through the <strong>Contact form</strong> on this page or email us at 
+          <a href="mailto:info@shepioneers.org" class="underline hover:text-brand-coral transition-colors">info&#64;shepioneers.org</a> 
+          so we can confirm receipt and issue an official acknowledgement.
+        </p>
+      </div>
+
+      <!-- Trust badges row -->
+      <div class="flex items-center justify-center gap-6 pt-2">
+        <div class="flex items-center gap-1.5 text-slate-400">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+          <span class="text-[10px] font-semibold uppercase tracking-wider">SSL Secured</span>
+        </div>
+        <div class="flex items-center gap-1.5 text-slate-400">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-brand-teal" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <span class="text-[10px] font-semibold uppercase tracking-wider">256-bit Encryption</span>
+        </div>
+        <div class="flex items-center gap-1.5 text-slate-400">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-brand-coral" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+          </svg>
+          <span class="text-[10px] font-semibold uppercase tracking-wider">Trusted Gateway</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+}
